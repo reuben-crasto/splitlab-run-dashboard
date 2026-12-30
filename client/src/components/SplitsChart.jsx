@@ -3,7 +3,7 @@ import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer,
   ReferenceLine,
 } from 'recharts';
-import { mpsToSecPerKm, paceMinutesDecimal, formatPace } from '../lib/format.js';
+import { mpsToSecPerKm, paceMinutesDecimal, formatPace, formatPaceClock } from '../lib/format.js';
 import { color, font, fontSize } from '../tokens.js';
 import { EmptyState } from '../ui/index.js';
 
@@ -69,11 +69,7 @@ export default function SplitsChart({ splits, averageSpeedMps, height = 220 }) {
           tickCount={3}
           tickLine={false}
           axisLine={false}
-          tickFormatter={(v) => {
-            const m = Math.floor(v);
-            const s = Math.round((v - m) * 60);
-            return `${m}:${String(s).padStart(2, '0')}`;
-          }}
+          tickFormatter={(v) => formatPaceClock(v * 60)}
           tick={{ fill: color.textDim, fontSize: fontSize.xs, fontFamily: font.ui }}
           width={44}
         />

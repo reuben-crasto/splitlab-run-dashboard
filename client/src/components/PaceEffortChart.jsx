@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import {
   AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid,
 } from 'recharts';
-import { mpsToSecPerKm, formatPace } from '../lib/format.js';
+import { mpsToSecPerKm, formatPace, formatPaceClock } from '../lib/format.js';
 import { isRecoveryRun } from '../lib/runType.js';
 import { resolveRpe } from '../lib/effort.js';
 import { color, font, fontSize } from '../tokens.js';
@@ -172,11 +172,7 @@ export default function PaceEffortChart({ runs, logMap = {} }) {
             <YAxis
               reversed
               domain={[minP, maxP]}
-              tickFormatter={(v) => {
-                const m = Math.floor(v);
-                const s = Math.round((v - m) * 60);
-                return `${m}:${String(s).padStart(2, '0')}`;
-              }}
+              tickFormatter={(v) => formatPaceClock(v * 60)}
               tick={{ fill: color.textDim, fontSize: fontSize.xs, fontFamily: font.ui }}
               stroke={color.border}
             />

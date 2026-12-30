@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import {
   LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend,
 } from 'recharts';
-import { mpsToSecPerKm, paceMinutesDecimal, rollingAverage, formatPace, formatDateShort } from '../lib/format.js';
+import { mpsToSecPerKm, paceMinutesDecimal, rollingAverage, formatPace, formatDateShort, formatPaceClock } from '../lib/format.js';
 
 const ACCENT = '#213FEA';
 const ROLLING = '#ff6b35';
@@ -40,11 +40,7 @@ export default function PaceTrendChart({ runs }) {
         <YAxis
           reversed
           domain={[min, max]}
-          tickFormatter={(v) => {
-            const m = Math.floor(v);
-            const s = Math.round((v - m) * 60);
-            return `${m}:${String(s).padStart(2, '0')}`;
-          }}
+          tickFormatter={(v) => formatPaceClock(v * 60)}
           tick={{ fill: '#8a8a8a', fontSize: 11, fontFamily: 'JetBrains Mono' }}
           stroke="#262626"
           label={{ value: 'min/km (lower = faster)', angle: -90, position: 'insideLeft', fill: '#8a8a8a', style: { fontSize: 11 } }}

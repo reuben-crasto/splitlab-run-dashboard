@@ -25,13 +25,17 @@ export function mpsToSecPerKm(mps) {
   return 1000 / mps;
 }
 
+/** seconds-per-km → "M:SS". Rounds first, so 359.6 is "6:00" and never "5:60". */
+export function formatPaceClock(secPerKm) {
+  if (secPerKm == null || !Number.isFinite(secPerKm)) return '—';
+  const total = Math.round(secPerKm);
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
+}
+
 /** seconds-per-km → "M:SS /km" */
 export function formatPace(secPerKm) {
   if (secPerKm == null || !Number.isFinite(secPerKm)) return '—';
-  const m = Math.floor(secPerKm / 60);
-  const s = Math.round(secPerKm % 60);
-  const pad = (n) => String(n).padStart(2, '0');
-  return `${m}:${pad(s)} /km`;
+  return `${formatPaceClock(secPerKm)} /km`;
 }
 
 /** Pace as decimal minutes for chart axes (e.g. 5:30 → 5.5). */
