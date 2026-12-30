@@ -1,14 +1,12 @@
 import { useMemo } from 'react';
-import { mpsToSecPerKm, formatDate } from '../lib/format.js';
+import { mpsToSecPerKm, formatDate, formatPaceClock } from '../lib/format.js';
 import { Badge } from '../ui/index.js';
 import { resolveRpe } from '../lib/effort.js';
 import { isRecoveryRun } from '../lib/runType.js';
 
 function formatPaceValue(secPerKm) {
   if (secPerKm == null || !Number.isFinite(secPerKm)) return { value: '—', unit: '' };
-  const m = Math.floor(secPerKm / 60);
-  const s = Math.round(secPerKm % 60);
-  return { value: `${m}:${String(s).padStart(2, '0')}`, unit: '/km' };
+  return { value: formatPaceClock(secPerKm), unit: '/km' };
 }
 
 

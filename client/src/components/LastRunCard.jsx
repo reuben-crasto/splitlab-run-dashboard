@@ -5,7 +5,7 @@ import PacingVerdict from './PacingVerdict.jsx';
 import RunLogForm from './RunLogForm.jsx';
 import { useAuth } from '../lib/auth.jsx';
 import { getActivity } from '../lib/api.js';
-import { formatDate, formatKm, formatDuration, mpsToSecPerKm, formatPace } from '../lib/format.js';
+import { formatDate, formatKm, formatDuration, mpsToSecPerKm, formatPaceClock } from '../lib/format.js';
 import { isRecoveryRun } from '../lib/runType.js';
 import { Badge, Button, Stat, EmptyState } from '../ui/index.js';
 
@@ -33,9 +33,7 @@ export default function LastRunCard({ run, existingLog, onLogSaved }) {
 
   const splits = detail?.splits_metric ?? [];
   const paceSec = mpsToSecPerKm(run.average_speed_mps);
-  const paceLabel = paceSec != null
-    ? `${Math.floor(paceSec / 60)}:${String(Math.round(paceSec % 60)).padStart(2, '0')}`
-    : '—';
+  const paceLabel = formatPaceClock(paceSec);
 
   return (
     <>
